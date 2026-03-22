@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Tienda de Juegos y APK</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #020617;
+    color: white;
+}
+
+header {
+    background: #0f172a;
+    padding: 20px;
+    text-align: center;
+    font-size: 28px;
+}
+
+.section {
+    text-align: center;
+    margin: 20px;
+}
+
+input {
+    width: 60%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: none;
+    background: #22c55e;
+    color: white;
+    cursor: pointer;
+}
+
+.btn2 {
+    background: #3b82f6;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    background: #1e293b;
+    width: 220px;
+    margin: 10px;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card img {
+    width: 100%;
+    height: 130px;
+}
+
+.card h3 {
+    padding: 10px;
+}
+
+.btn {
+    display: block;
+    margin: 10px;
+    padding: 10px;
+    background: #22c55e;
+    text-align: center;
+    border-radius: 10px;
+    text-decoration: none;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>🎮 TIENDA DE JUEGOS + APK</header>
+
+<!-- BUSCADOR PLAY STORE -->
+<div class="section">
+<h2>🔎 Buscar Juegos</h2>
+<input type="text" id="juego">
+<button onclick="buscarJuego()">Buscar</button>
+</div>
+
+<!-- BUSCADOR APK -->
+<div class="section">
+<h2>📦 Descargar APK</h2>
+<input type="text" id="app">
+<br><br>
+<button onclick="apkMirror()">APKMirror</button>
+<button class="btn2" onclick="apkPure()">APKPure</button>
+</div>
+
+<!-- JUEGOS -->
+<div class="section">
+<h2>🔥 Juegos Populares</h2>
+</div>
+
+<div class="container">
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/en/3/3d/Subway_Surfers_app_logo.png">
+<h3>Subway Surfers</h3>
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf" target="_blank">Descargar</a>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/en/0/04/Free_Fire_Logo.png">
+<h3>Free Fire</h3>
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.dts.freefireth" target="_blank">Descargar</a>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/en/9/9a/Clash_of_Clans_Logo.png">
+<h3>Clash of Clans</h3>
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.supercell.clashofclans" target="_blank">Descargar</a>
+</div>
+
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/en/5/5e/Minecraft_cover.png">
+<h3>Minecraft</h3>
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.mojang.minecraftpe" target="_blank">Descargar</a>
+</div>
+
+</div>
+
+<script>
+function buscarJuego() {
+    let juego = document.getElementById("juego").value;
+
+    if (juego.trim() === "") {
+        alert("Escribe un juego");
+        return;
+    }
+
+    let url = "https://play.google.com/store/search?q=" + encodeURIComponent(juego) + "&c=apps";
+    window.open(url, "_blank");
+}
+
+function apkMirror() {
+    let app = document.getElementById("app").value;
+
+    if (app.trim() === "") {
+        alert("Escribe una app");
+        return;
+    }
+
+    let url = "https://www.apkmirror.com/?post_type=app_release&searchtype=apk&s=" + encodeURIComponent(app);
+    window.open(url, "_blank");
+}
+
+function apkPure() {
+    let app = document.getElementById("app").value;
+
+    if (app.trim() === "") {
+        alert("Escribe una app");
+        return;
+    }
+
+    let url = "https://apkpure.com/search?q=" + encodeURIComponent(app);
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
